@@ -1,5 +1,7 @@
 # Disentangling Coupling, Dosage, and Evaluation Artifacts in Hierarchical Associative Memory for Spatial Navigation
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24745586.svg)](https://doi.org/10.5281/zenodo.24745586)
+
 **[Preprint — Under Review]**
 
 > **TL;DR**: First auditable diagnostic protocol for hierarchical memory in RL
@@ -101,11 +103,14 @@ Full experiment reproduction guide: [docs/REPRODUCE.md](docs/REPRODUCE.md)
 ## Citation
 
 ```bibtex
-@article{zuo2026ahmdisentangling,
+@software{zuo2026ahmdisentangling,
   title={Disentangling Coupling, Dosage, and Evaluation Artifacts in Hierarchical Associative Memory for Spatial Navigation},
   author={Zuo, Dian-Dian},
-  journal={Preprint},
-  year={2026}
+  year={2026},
+  publisher={Zenodo},
+  version={v1.0.0},
+  doi={10.5281/zenodo.24745586},
+  url={https://doi.org/10.5281/zenodo.24745586}
 }
 ```
 

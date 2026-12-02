@@ -5,6 +5,7 @@ title: "Disentangling Coupling, Dosage, and Evaluation Artifacts in Hierarchical
 abstract: "A four-stage diagnostic audit for hierarchical associative memory in reinforcement-learning agents, disentangling coupling, dosage, and evaluation artifacts across GridWorld, MiniHack, T-Maze, and synthetic conflict tasks."
 version: 1.0.0
 date-released: "2026-12-02"
+doi: "10.5281/zenodo.24745586"
 license: MIT
 repository-code: "https://github.com/swiftiejerry/AHM-CCF-2026-public"
 keywords:
