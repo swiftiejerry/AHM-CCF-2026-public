@@ -1,0 +1,1276 @@
+{
+  "timestamp": "2026-05-11T09:06:41.224573+00:00",
+  "run_id": "ablation_run",
+  "description": "Formal ablation run",
+  "protocol": "results/manifests/ablation_protocol.md",
+  "comparator": "results/metrics/extended_baseline/revised_baseline_summary.json",
+  "comparator_is_baseline": false,
+  "baseline_not_used_as_comparator": true,
+  "elapsed_seconds": 2.4,
+  "total_episodes": 4500,
+  "expected_episodes": 4500,
+  "total_runs": 45,
+  "expected_runs": 45,
+  "passed": 45,
+  "failed": 0,
+  "resumed": 0,
+  "configs": [
+    "full_ahm_no_semantic",
+    "full_ahm_no_episodic",
+    "full_ahm_no_override"
+  ],
+  "grid_sizes": [
+    8,
+    15,
+    20
+  ],
+  "seeds": [
+    45,
+    46,
+    47,
+    48,
+    49
+  ],
+  "max_steps_map": {
+    "8": 50,
+    "15": 80,
+    "20": 100
+  },
+  "episodes_per_run": 100,
+  "integrity_gate": {
+    "episode_count_ok": true,
+    "run_count_ok": true,
+    "all_100_eps": true,
+    "all_monotonicity": true,
+    "all_traceability": true,
+    "tier_restrictions_ok": true,
+    "override_restriction_ok": true,
+    "comparator_traceability_ok": true,
+    "observed_tiers": {
+      "full_ahm_no_semantic": [
+        "episodic"
+      ],
+      "full_ahm_no_episodic": [
+        "semantic"
+      ],
+      "full_ahm_no_override": [
+        "episodic",
+        "semantic"
+      ]
+    },
+    "observed_overrides": {
+      "full_ahm_no_semantic": [
+        "False",
+        "True"
+      ],
+      "full_ahm_no_episodic": [
+        "False",
+        "True"
+      ],
+      "full_ahm_no_override": [
+        "False"
+      ]
+    }
+  },
+  "paired_comparison": {
+    "Q1": [
+      {
+        "grid_size": 8,
+        "seeds": 5,
+        "mean_delta_h20": 0.26,
+        "mean_delta_mgar": 0.002588,
+        "seed_diffs": [
+          {
+            "seed": 45,
+            "delta_h20": 0.55,
+            "delta_mgar": 0.011432999999999915
+          },
+          {
+            "seed": 46,
+            "delta_h20": -0.019999999999999907,
+            "delta_mgar": 0.004113999999999951
+          },
+          {
+            "seed": 47,
+            "delta_h20": 0.18999999999999995,
+            "delta_mgar": 0.0010170000000000456
+          },
+          {
+            "seed": 48,
+            "delta_h20": 0.51,
+            "delta_mgar": -0.009009000000000045
+          },
+          {
+            "seed": 49,
+            "delta_h20": 0.07000000000000006,
+            "delta_mgar": 0.00538699999999992
+          }
+        ],
+        "h20_sign_consistency": "4/5",
+        "mgar_sign_consistency": "4/5"
+      },
+      {
+        "grid_size": 15,
+        "seeds": 5,
+        "mean_delta_h20": 0.0,
+        "mean_delta_mgar": 0.00011,
+        "seed_diffs": [
+          {
+            "seed": 45,
+            "delta_h20": 0.0,
+            "delta_mgar": 0.00028399999999995096
+          },
+          {
+            "seed": 46,
+            "delta_h20": 0.0,
+            "delta_mgar": 0.0011929999999999996
+          },
+          {
+            "seed": 47,
+            "delta_h20": 0.0,
+            "delta_mgar": -0.004634000000000027
+          },
+          {
+            "seed": 48,
+            "delta_h20": 0.0,
+            "delta_mgar": 0.0029569999999999874
+          },
+          {
+            "seed": 49,
+            "delta_h20": 0.0,
+            "delta_mgar": 0.0007509999999999462
+          }
+        ],
+        "h20_sign_consistency": "0/5",
+        "mgar_sign_consistency": "4/5"
+      },
+      {
+        "grid_size": 20,
+        "seeds": 5,
+        "mean_delta_h20": 0.0,
+        "mean_delta_mgar": -0.000551,
+        "seed_diffs": [
+          {
+            "seed": 45,
+            "delta_h20": 0.0,
+            "delta_mgar": 0.00011600000000000499
+          },
+          {
+            "seed": 46,
+            "delta_h20": 0.0,
+            "delta_mgar": 0.0026840000000000197
+          },
+          {
+            "seed": 47,
+            "delta_h20": 0.0,
+            "delta_mgar": -0.0007390000000000452
+          },
+          {
+            "seed": 48,
+            "delta_h20": 0.0,
+            "delta_mgar": -0.0020119999999999028
+          },
+          {
+            "seed": 49,
+            "delta_h20": 0.0,
+            "delta_mgar": -0.002805999999999975
+          }
+        ],
+        "h20_sign_consistency": "0/5",
+        "mgar_sign_consistency": "2/5"
+      }
+    ],
+    "Q2": [
+      {
+        "grid_size": 8,
+        "seeds": 5,
+        "mean_delta_h20": 0.074,
+        "mean_delta_mgar": -0.004888,
+        "seed_diffs": [
+          {
+            "seed": 45,
+            "delta_h20": 0.08000000000000002,
+            "delta_mgar": -0.009705999999999992
+          },
+          {
+            "seed": 46,
+            "delta_h20": 0.040000000000000036,
+            "delta_mgar": -0.0008000000000000229
+          },
+          {
+            "seed": 47,
+            "delta_h20": 0.040000000000000036,
+            "delta_mgar": -0.005704000000000042
+          },
+          {
+            "seed": 48,
+            "delta_h20": 0.37000000000000005,
+            "delta_mgar": -0.005670999999999982
+          },
+          {
+            "seed": 49,
+            "delta_h20": -0.16000000000000003,
+            "delta_mgar": -0.0025580000000000602
+          }
+        ],
+        "h20_sign_consistency": "4/5",
+        "mgar_sign_consistency": "0/5"
+      },
+      {
+        "grid_size": 15,
+        "seeds": 5,
+        "mean_delta_h20": 0.0,
+        "mean_delta_mgar": -0.001892,
+        "seed_diffs": [
+          {
+            "seed": 45,
+            "delta_h20": 0.0,
+            "delta_mgar": 0.004937999999999998
+          },
+          {
+            "seed": 46,
+            "delta_h20": 0.0,
+            "delta_mgar": -0.006893999999999956
+          },
+          {
+            "seed": 47,
+            "delta_h20": 0.0,
+            "delta_mgar": -0.005133999999999972
+          },
+          {
+            "seed": 48,
+            "delta_h20": 0.0,
+            "delta_mgar": -0.005205000000000015
+          },
+          {
+            "seed": 49,
+            "delta_h20": 0.0,
+            "delta_mgar": 0.002834999999999921
+          }
+        ],
+        "h20_sign_consistency": "0/5",
+        "mgar_sign_consistency": "2/5"
+      },
+      {
+        "grid_size": 20,
+        "seeds": 5,
+        "mean_delta_h20": 0.0,
+        "mean_delta_mgar": -0.002879,
+        "seed_diffs": [
+          {
+            "seed": 45,
+            "delta_h20": 0.0,
+            "delta_mgar": -0.005752999999999897
+          },
+          {
+            "seed": 46,
+            "delta_h20": 0.0,
+            "delta_mgar": 0.0025410000000000155
+          },
+          {
+            "seed": 47,
+            "delta_h20": 0.0,
+            "delta_mgar": -0.005510000000000015
+          },
+          {
+            "seed": 48,
+            "delta_h20": 0.0,
+            "delta_mgar": -0.003626999999999936
+          },
+          {
+            "seed": 49,
+            "delta_h20": 0.0,
+            "delta_mgar": -0.0020480000000000498
+          }
+        ],
+        "h20_sign_consistency": "0/5",
+        "mgar_sign_consistency": "1/5"
+      }
+    ],
+    "Q3": [
+      {
+        "grid_size": 8,
+        "seeds": 5,
+        "mean_delta_h20": 0.0,
+        "mean_delta_mgar": 0.0,
+        "seed_diffs": [
+          {
+            "seed": 45,
+            "delta_h20": 0.0,
+            "delta_mgar": 0.0
+          },
+          {
+            "seed": 46,
+            "delta_h20": 0.0,
+            "delta_mgar": 0.0
+          },
+          {
+            "seed": 47,
+            "delta_h20": 0.0,
+            "delta_mgar": 0.0
+          },
+          {
+            "seed": 48,
+            "delta_h20": 0.0,
+            "delta_mgar": 0.0
+          },
+          {
+            "seed": 49,
+            "delta_h20": 0.0,
+            "delta_mgar": 0.0
+          }
+        ],
+        "h20_sign_consistency": "0/5",
+        "mgar_sign_consistency": "0/5"
+      },
+      {
+        "grid_size": 15,
+        "seeds": 5,
+        "mean_delta_h20": 0.0,
+        "mean_delta_mgar": 0.0,
+        "seed_diffs": [
+          {
+            "seed": 45,
+            "delta_h20": 0.0,
+            "delta_mgar": 0.0
+          },
+          {
+            "seed": 46,
+            "delta_h20": 0.0,
+            "delta_mgar": 0.0
+          },
+          {
+            "seed": 47,
+            "delta_h20": 0.0,
+            "delta_mgar": 0.0
+          },
+          {
+            "seed": 48,
+            "delta_h20": 0.0,
+            "delta_mgar": 0.0
+          },
+          {
+            "seed": 49,
+            "delta_h20": 0.0,
+            "delta_mgar": 0.0
+          }
+        ],
+        "h20_sign_consistency": "0/5",
+        "mgar_sign_consistency": "0/5"
+      },
+      {
+        "grid_size": 20,
+        "seeds": 5,
+        "mean_delta_h20": 0.0,
+        "mean_delta_mgar": 0.0,
+        "seed_diffs": [
+          {
+            "seed": 45,
+            "delta_h20": 0.0,
+            "delta_mgar": 0.0
+          },
+          {
+            "seed": 46,
+            "delta_h20": 0.0,
+            "delta_mgar": 0.0
+          },
+          {
+            "seed": 47,
+            "delta_h20": 0.0,
+            "delta_mgar": 0.0
+          },
+          {
+            "seed": 48,
+            "delta_h20": 0.0,
+            "delta_mgar": 0.0
+          },
+          {
+            "seed": 49,
+            "delta_h20": 0.0,
+            "delta_mgar": 0.0
+          }
+        ],
+        "h20_sign_consistency": "0/5",
+        "mgar_sign_consistency": "0/5"
+      }
+    ]
+  },
+  "q4_static_full_reference": {
+    "conclusion": "differentiated",
+    "any_different": true,
+    "comparisons": [
+      {
+        "grid_size": 8,
+        "seed": 45,
+        "static_h5": 0.0,
+        "static_h10": 0.0,
+        "static_h20": 0.99,
+        "static_mgar": 0.605384,
+        "full_h5": 0.0,
+        "full_h10": 0.0,
+        "full_h20": 0.42,
+        "full_mgar": 0.590601,
+        "different": true
+      },
+      {
+        "grid_size": 8,
+        "seed": 46,
+        "static_h5": 0.0,
+        "static_h10": 0.0,
+        "static_h20": 0.53,
+        "static_mgar": 0.601654,
+        "full_h5": 0.0,
+        "full_h10": 0.0,
+        "full_h20": 0.94,
+        "full_mgar": 0.590133,
+        "different": true
+      },
+      {
+        "grid_size": 8,
+        "seed": 47,
+        "static_h5": 0.0,
+        "static_h10": 0.0,
+        "static_h20": 0.8,
+        "static_mgar": 0.60664,
+        "full_h5": 0.0,
+        "full_h10": 0.0,
+        "full_h20": 0.77,
+        "full_mgar": 0.611765,
+        "different": true
+      },
+      {
+        "grid_size": 8,
+        "seed": 48,
+        "static_h5": 0.0,
+        "static_h10": 0.0,
+        "static_h20": 0.77,
+        "static_mgar": 0.611552,
+        "full_h5": 0.0,
+        "full_h10": 0.0,
+        "full_h20": 0.44,
+        "full_mgar": 0.619772,
+        "different": true
+      },
+      {
+        "grid_size": 8,
+        "seed": 49,
+        "static_h5": 0.0,
+        "static_h10": 0.0,
+        "static_h20": 0.89,
+        "static_mgar": 0.598918,
+        "full_h5": 0.0,
+        "full_h10": 0.0,
+        "full_h20": 0.86,
+        "full_mgar": 0.600956,
+        "different": true
+      },
+      {
+        "grid_size": 15,
+        "seed": 45,
+        "static_h5": 0.0,
+        "static_h10": 0.0,
+        "static_h20": 0.0,
+        "static_mgar": 0.594065,
+        "full_h5": 0.0,
+        "full_h10": 0.0,
+        "full_h20": 0.0,
+        "full_mgar": 0.588669,
+        "different": true
+      },
+      {
+        "grid_size": 15,
+        "seed": 46,
+        "static_h5": 0.0,
+        "static_h10": 0.0,
+        "static_h20": 0.0,
+        "static_mgar": 0.593792,
+        "full_h5": 0.0,
+        "full_h10": 0.0,
+        "full_h20": 0.0,
+        "full_mgar": 0.603339,
+        "different": true
+      },
+      {
+        "grid_size": 15,
+        "seed": 47,
+        "static_h5": 0.0,
+        "static_h10": 0.0,
+        "static_h20": 0.0,
+        "static_mgar": 0.599665,
+        "full_h5": 0.0,
+        "full_h10": 0.0,
+        "full_h20": 0.0,
+        "full_mgar": 0.606244,
+        "different": true
+      },
+      {
+        "grid_size": 15,
+        "seed": 48,
+        "static_h5": 0.0,
+        "static_h10": 0.0,
+        "static_h20": 0.0,
+        "static_mgar": 0.607249,
+        "full_h5": 0.0,
+        "full_h10": 0.0,
+        "full_h20": 0.0,
+        "full_mgar": 0.610294,
+        "different": true
+      },
+      {
+        "grid_size": 15,
+        "seed": 49,
+        "static_h5": 0.0,
+        "static_h10": 0.0,
+        "static_h20": 0.0,
+        "static_mgar": 0.605645,
+        "full_h5": 0.0,
+        "full_h10": 0.0,
+        "full_h20": 0.0,
+        "full_mgar": 0.600284,
+        "different": true
+      },
+      {
+        "grid_size": 20,
+        "seed": 45,
+        "static_h5": 0.0,
+        "static_h10": 0.0,
+        "static_h20": 0.0,
+        "static_mgar": 0.590676,
+        "full_h5": 0.0,
+        "full_h10": 0.0,
+        "full_h20": 0.0,
+        "full_mgar": 0.595196,
+        "different": true
+      },
+      {
+        "grid_size": 20,
+        "seed": 46,
+        "static_h5": 0.0,
+        "static_h10": 0.0,
+        "static_h20": 0.0,
+        "static_mgar": 0.592189,
+        "full_h5": 0.0,
+        "full_h10": 0.0,
+        "full_h20": 0.0,
+        "full_mgar": 0.594148,
+        "different": true
+      },
+      {
+        "grid_size": 20,
+        "seed": 47,
+        "static_h5": 0.0,
+        "static_h10": 0.0,
+        "static_h20": 0.0,
+        "static_mgar": 0.605777,
+        "full_h5": 0.0,
+        "full_h10": 0.0,
+        "full_h20": 0.0,
+        "full_mgar": 0.606952,
+        "different": true
+      },
+      {
+        "grid_size": 20,
+        "seed": 48,
+        "static_h5": 0.0,
+        "static_h10": 0.0,
+        "static_h20": 0.0,
+        "static_mgar": 0.605146,
+        "full_h5": 0.0,
+        "full_h10": 0.0,
+        "full_h20": 0.0,
+        "full_mgar": 0.606798,
+        "different": true
+      },
+      {
+        "grid_size": 20,
+        "seed": 49,
+        "static_h5": 0.0,
+        "static_h10": 0.0,
+        "static_h20": 0.0,
+        "static_mgar": 0.603681,
+        "full_h5": 0.0,
+        "full_h10": 0.0,
+        "full_h20": 0.0,
+        "full_mgar": 0.605175,
+        "different": true
+      }
+    ]
+  },
+  "runs": [
+    {
+      "config": "full_ahm_no_semantic",
+      "grid_size": 8,
+      "seed": 45,
+      "episodes": 100,
+      "h5": 0.0,
+      "h10": 0.0,
+      "h20": 0.97,
+      "mgar": 0.602034,
+      "mono": true,
+      "status": "valid",
+      "errors": [],
+      "pass": true,
+      "resumed": false
+    },
+    {
+      "config": "full_ahm_no_semantic",
+      "grid_size": 8,
+      "seed": 46,
+      "episodes": 100,
+      "h5": 0.0,
+      "h10": 0.0,
+      "h20": 0.92,
+      "mgar": 0.594247,
+      "mono": true,
+      "status": "valid",
+      "errors": [],
+      "pass": true,
+      "resumed": false
+    },
+    {
+      "config": "full_ahm_no_semantic",
+      "grid_size": 8,
+      "seed": 47,
+      "episodes": 100,
+      "h5": 0.0,
+      "h10": 0.0,
+      "h20": 0.96,
+      "mgar": 0.612782,
+      "mono": true,
+      "status": "valid",
+      "errors": [],
+      "pass": true,
+      "resumed": false
+    },
+    {
+      "config": "full_ahm_no_semantic",
+      "grid_size": 8,
+      "seed": 48,
+      "episodes": 100,
+      "h5": 0.0,
+      "h10": 0.0,
+      "h20": 0.95,
+      "mgar": 0.610763,
+      "mono": true,
+      "status": "valid",
+      "errors": [],
+      "pass": true,
+      "resumed": false
+    },
+    {
+      "config": "full_ahm_no_semantic",
+      "grid_size": 8,
+      "seed": 49,
+      "episodes": 100,
+      "h5": 0.0,
+      "h10": 0.0,
+      "h20": 0.93,
+      "mgar": 0.606343,
+      "mono": true,
+      "status": "valid",
+      "errors": [],
+      "pass": true,
+      "resumed": false
+    },
+    {
+      "config": "full_ahm_no_semantic",
+      "grid_size": 15,
+      "seed": 45,
+      "episodes": 100,
+      "h5": 0.0,
+      "h10": 0.0,
+      "h20": 0.0,
+      "mgar": 0.588953,
+      "mono": true,
+      "status": "valid",
+      "errors": [],
+      "pass": true,
+      "resumed": false
+    },
+    {
+      "config": "full_ahm_no_semantic",
+      "grid_size": 15,
+      "seed": 46,
+      "episodes": 100,
+      "h5": 0.0,
+      "h10": 0.0,
+      "h20": 0.0,
+      "mgar": 0.604532,
+      "mono": true,
+      "status": "valid",
+      "errors": [],
+      "pass": true,
+      "resumed": false
+    },
+    {
+      "config": "full_ahm_no_semantic",
+      "grid_size": 15,
+      "seed": 47,
+      "episodes": 100,
+      "h5": 0.0,
+      "h10": 0.0,
+      "h20": 0.0,
+      "mgar": 0.60161,
+      "mono": true,
+      "status": "valid",
+      "errors": [],
+      "pass": true,
+      "resumed": false
+    },
+    {
+      "config": "full_ahm_no_semantic",
+      "grid_size": 15,
+      "seed": 48,
+      "episodes": 100,
+      "h5": 0.0,
+      "h10": 0.0,
+      "h20": 0.0,
+      "mgar": 0.613251,
+      "mono": true,
+      "status": "valid",
+      "errors": [],
+      "pass": true,
+      "resumed": false
+    },
+    {
+      "config": "full_ahm_no_semantic",
+      "grid_size": 15,
+      "seed": 49,
+      "episodes": 100,
+      "h5": 0.0,
+      "h10": 0.0,
+      "h20": 0.0,
+      "mgar": 0.601035,
+      "mono": true,
+      "status": "valid",
+      "errors": [],
+      "pass": true,
+      "resumed": false
+    },
+    {
+      "config": "full_ahm_no_semantic",
+      "grid_size": 20,
+      "seed": 45,
+      "episodes": 100,
+      "h5": 0.0,
+      "h10": 0.0,
+      "h20": 0.0,
+      "mgar": 0.595312,
+      "mono": true,
+      "status": "valid",
+      "errors": [],
+      "pass": true,
+      "resumed": false
+    },
+    {
+      "config": "full_ahm_no_semantic",
+      "grid_size": 20,
+      "seed": 46,
+      "episodes": 100,
+      "h5": 0.0,
+      "h10": 0.0,
+      "h20": 0.0,
+      "mgar": 0.596832,
+      "mono": true,
+      "status": "valid",
+      "errors": [],
+      "pass": true,
+      "resumed": false
+    },
+    {
+      "config": "full_ahm_no_semantic",
+      "grid_size": 20,
+      "seed": 47,
+      "episodes": 100,
+      "h5": 0.0,
+      "h10": 0.0,
+      "h20": 0.0,
+      "mgar": 0.606213,
+      "mono": true,
+      "status": "valid",
+      "errors": [],
+      "pass": true,
+      "resumed": false
+    },
+    {
+      "config": "full_ahm_no_semantic",
+      "grid_size": 20,
+      "seed": 48,
+      "episodes": 100,
+      "h5": 0.0,
+      "h10": 0.0,
+      "h20": 0.0,
+      "mgar": 0.604786,
+      "mono": true,
+      "status": "valid",
+      "errors": [],
+      "pass": true,
+      "resumed": false
+    },
+    {
+      "config": "full_ahm_no_semantic",
+      "grid_size": 20,
+      "seed": 49,
+      "episodes": 100,
+      "h5": 0.0,
+      "h10": 0.0,
+      "h20": 0.0,
+      "mgar": 0.602369,
+      "mono": true,
+      "status": "valid",
+      "errors": [],
+      "pass": true,
+      "resumed": false
+    },
+    {
+      "config": "full_ahm_no_episodic",
+      "grid_size": 8,
+      "seed": 45,
+      "episodes": 100,
+      "h5": 0.0,
+      "h10": 0.0,
+      "h20": 0.5,
+      "mgar": 0.580895,
+      "mono": true,
+      "status": "valid",
+      "errors": [],
+      "pass": true,
+      "resumed": false
+    },
+    {
+      "config": "full_ahm_no_episodic",
+      "grid_size": 8,
+      "seed": 46,
+      "episodes": 100,
+      "h5": 0.0,
+      "h10": 0.0,
+      "h20": 0.98,
+      "mgar": 0.589333,
+      "mono": true,
+      "status": "valid",
+      "errors": [],
+      "pass": true,
+      "resumed": false
+    },
+    {
+      "config": "full_ahm_no_episodic",
+      "grid_size": 8,
+      "seed": 47,
+      "episodes": 100,
+      "h5": 0.0,
+      "h10": 0.0,
+      "h20": 0.81,
+      "mgar": 0.606061,
+      "mono": true,
+      "status": "valid",
+      "errors": [],
+      "pass": true,
+      "resumed": false
+    },
+    {
+      "config": "full_ahm_no_episodic",
+      "grid_size": 8,
+      "seed": 48,
+      "episodes": 100,
+      "h5": 0.0,
+      "h10": 0.0,
+      "h20": 0.81,
+      "mgar": 0.614101,
+      "mono": true,
+      "status": "valid",
+      "errors": [],
+      "pass": true,
+      "resumed": false
+    },
+    {
+      "config": "full_ahm_no_episodic",
+      "grid_size": 8,
+      "seed": 49,
+      "episodes": 100,
+      "h5": 0.0,
+      "h10": 0.0,
+      "h20": 0.7,
+      "mgar": 0.598398,
+      "mono": true,
+      "status": "valid",
+      "errors": [],
+      "pass": true,
+      "resumed": false
+    },
+    {
+      "config": "full_ahm_no_episodic",
+      "grid_size": 15,
+      "seed": 45,
+      "episodes": 100,
+      "h5": 0.0,
+      "h10": 0.0,
+      "h20": 0.0,
+      "mgar": 0.593607,
+      "mono": true,
+      "status": "valid",
+      "errors": [],
+      "pass": true,
+      "resumed": false
+    },
+    {
+      "config": "full_ahm_no_episodic",
+      "grid_size": 15,
+      "seed": 46,
+      "episodes": 100,
+      "h5": 0.0,
+      "h10": 0.0,
+      "h20": 0.0,
+      "mgar": 0.596445,
+      "mono": true,
+      "status": "valid",
+      "errors": [],
+      "pass": true,
+      "resumed": false
+    },
+    {
+      "config": "full_ahm_no_episodic",
+      "grid_size": 15,
+      "seed": 47,
+      "episodes": 100,
+      "h5": 0.0,
+      "h10": 0.0,
+      "h20": 0.0,
+      "mgar": 0.60111,
+      "mono": true,
+      "status": "valid",
+      "errors": [],
+      "pass": true,
+      "resumed": false
+    },
+    {
+      "config": "full_ahm_no_episodic",
+      "grid_size": 15,
+      "seed": 48,
+      "episodes": 100,
+      "h5": 0.0,
+      "h10": 0.0,
+      "h20": 0.0,
+      "mgar": 0.605089,
+      "mono": true,
+      "status": "valid",
+      "errors": [],
+      "pass": true,
+      "resumed": false
+    },
+    {
+      "config": "full_ahm_no_episodic",
+      "grid_size": 15,
+      "seed": 49,
+      "episodes": 100,
+      "h5": 0.0,
+      "h10": 0.0,
+      "h20": 0.0,
+      "mgar": 0.603119,
+      "mono": true,
+      "status": "valid",
+      "errors": [],
+      "pass": true,
+      "resumed": false
+    },
+    {
+      "config": "full_ahm_no_episodic",
+      "grid_size": 20,
+      "seed": 45,
+      "episodes": 100,
+      "h5": 0.0,
+      "h10": 0.0,
+      "h20": 0.0,
+      "mgar": 0.589443,
+      "mono": true,
+      "status": "valid",
+      "errors": [],
+      "pass": true,
+      "resumed": false
+    },
+    {
+      "config": "full_ahm_no_episodic",
+      "grid_size": 20,
+      "seed": 46,
+      "episodes": 100,
+      "h5": 0.0,
+      "h10": 0.0,
+      "h20": 0.0,
+      "mgar": 0.596689,
+      "mono": true,
+      "status": "valid",
+      "errors": [],
+      "pass": true,
+      "resumed": false
+    },
+    {
+      "config": "full_ahm_no_episodic",
+      "grid_size": 20,
+      "seed": 47,
+      "episodes": 100,
+      "h5": 0.0,
+      "h10": 0.0,
+      "h20": 0.0,
+      "mgar": 0.601442,
+      "mono": true,
+      "status": "valid",
+      "errors": [],
+      "pass": true,
+      "resumed": false
+    },
+    {
+      "config": "full_ahm_no_episodic",
+      "grid_size": 20,
+      "seed": 48,
+      "episodes": 100,
+      "h5": 0.0,
+      "h10": 0.0,
+      "h20": 0.0,
+      "mgar": 0.603171,
+      "mono": true,
+      "status": "valid",
+      "errors": [],
+      "pass": true,
+      "resumed": false
+    },
+    {
+      "config": "full_ahm_no_episodic",
+      "grid_size": 20,
+      "seed": 49,
+      "episodes": 100,
+      "h5": 0.0,
+      "h10": 0.0,
+      "h20": 0.0,
+      "mgar": 0.603127,
+      "mono": true,
+      "status": "valid",
+      "errors": [],
+      "pass": true,
+      "resumed": false
+    },
+    {
+      "config": "full_ahm_no_override",
+      "grid_size": 8,
+      "seed": 45,
+      "episodes": 100,
+      "h5": 0.0,
+      "h10": 0.0,
+      "h20": 0.42,
+      "mgar": 0.590601,
+      "mono": true,
+      "status": "valid",
+      "errors": [],
+      "pass": true,
+      "resumed": false
+    },
+    {
+      "config": "full_ahm_no_override",
+      "grid_size": 8,
+      "seed": 46,
+      "episodes": 100,
+      "h5": 0.0,
+      "h10": 0.0,
+      "h20": 0.94,
+      "mgar": 0.590133,
+      "mono": true,
+      "status": "valid",
+      "errors": [],
+      "pass": true,
+      "resumed": false
+    },
+    {
+      "config": "full_ahm_no_override",
+      "grid_size": 8,
+      "seed": 47,
+      "episodes": 100,
+      "h5": 0.0,
+      "h10": 0.0,
+      "h20": 0.77,
+      "mgar": 0.611765,
+      "mono": true,
+      "status": "valid",
+      "errors": [],
+      "pass": true,
+      "resumed": false
+    },
+    {
+      "config": "full_ahm_no_override",
+      "grid_size": 8,
+      "seed": 48,
+      "episodes": 100,
+      "h5": 0.0,
+      "h10": 0.0,
+      "h20": 0.44,
+      "mgar": 0.619772,
+      "mono": true,
+      "status": "valid",
+      "errors": [],
+      "pass": true,
+      "resumed": false
+    },
+    {
+      "config": "full_ahm_no_override",
+      "grid_size": 8,
+      "seed": 49,
+      "episodes": 100,
+      "h5": 0.0,
+      "h10": 0.0,
+      "h20": 0.86,
+      "mgar": 0.600956,
+      "mono": true,
+      "status": "valid",
+      "errors": [],
+      "pass": true,
+      "resumed": false
+    },
+    {
+      "config": "full_ahm_no_override",
+      "grid_size": 15,
+      "seed": 45,
+      "episodes": 100,
+      "h5": 0.0,
+      "h10": 0.0,
+      "h20": 0.0,
+      "mgar": 0.588669,
+      "mono": true,
+      "status": "valid",
+      "errors": [],
+      "pass": true,
+      "resumed": false
+    },
+    {
+      "config": "full_ahm_no_override",
+      "grid_size": 15,
+      "seed": 46,
+      "episodes": 100,
+      "h5": 0.0,
+      "h10": 0.0,
+      "h20": 0.0,
+      "mgar": 0.603339,
+      "mono": true,
+      "status": "valid",
+      "errors": [],
+      "pass": true,
+      "resumed": false
+    },
+    {
+      "config": "full_ahm_no_override",
+      "grid_size": 15,
+      "seed": 47,
+      "episodes": 100,
+      "h5": 0.0,
+      "h10": 0.0,
+      "h20": 0.0,
+      "mgar": 0.606244,
+      "mono": true,
+      "status": "valid",
+      "errors": [],
+      "pass": true,
+      "resumed": false
+    },
+    {
+      "config": "full_ahm_no_override",
+      "grid_size": 15,
+      "seed": 48,
+      "episodes": 100,
+      "h5": 0.0,
+      "h10": 0.0,
+      "h20": 0.0,
+      "mgar": 0.610294,
+      "mono": true,
+      "status": "valid",
+      "errors": [],
+      "pass": true,
+      "resumed": false
+    },
+    {
+      "config": "full_ahm_no_override",
+      "grid_size": 15,
+      "seed": 49,
+      "episodes": 100,
+      "h5": 0.0,
+      "h10": 0.0,
+      "h20": 0.0,
+      "mgar": 0.600284,
+      "mono": true,
+      "status": "valid",
+      "errors": [],
+      "pass": true,
+      "resumed": false
+    },
+    {
+      "config": "full_ahm_no_override",
+      "grid_size": 20,
+      "seed": 45,
+      "episodes": 100,
+      "h5": 0.0,
+      "h10": 0.0,
+      "h20": 0.0,
+      "mgar": 0.595196,
+      "mono": true,
+      "status": "valid",
+      "errors": [],
+      "pass": true,
+      "resumed": false
+    },
+    {
+      "config": "full_ahm_no_override",
+      "grid_size": 20,
+      "seed": 46,
+      "episodes": 100,
+      "h5": 0.0,
+      "h10": 0.0,
+      "h20": 0.0,
+      "mgar": 0.594148,
+      "mono": true,
+      "status": "valid",
+      "errors": [],
+      "pass": true,
+      "resumed": false
+    },
+    {
+      "config": "full_ahm_no_override",
+      "grid_size": 20,
+      "seed": 47,
+      "episodes": 100,
+      "h5": 0.0,
+      "h10": 0.0,
+      "h20": 0.0,
+      "mgar": 0.606952,
+      "mono": true,
+      "status": "valid",
+      "errors": [],
+      "pass": true,
+      "resumed": false
+    },
+    {
+      "config": "full_ahm_no_override",
+      "grid_size": 20,
+      "seed": 48,
+      "episodes": 100,
+      "h5": 0.0,
+      "h10": 0.0,
+      "h20": 0.0,
+      "mgar": 0.606798,
+      "mono": true,
+      "status": "valid",
+      "errors": [],
+      "pass": true,
+      "resumed": false
+    },
+    {
+      "config": "full_ahm_no_override",
+      "grid_size": 20,
+      "seed": 49,
+      "episodes": 100,
+      "h5": 0.0,
+      "h10": 0.0,
+      "h20": 0.0,
+      "mgar": 0.605175,
+      "mono": true,
+      "status": "valid",
+      "errors": [],
+      "pass": true,
+      "resumed": false
+    }
+  ]
+}

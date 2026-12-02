@@ -1,0 +1,78 @@
+{
+  "timestamp": "2026-06-06T10:34:35.591940+00:00",
+  "verdict": "REPAIR_POLICY_GENERALIZES",
+  "train_seeds": [
+    42,
+    43,
+    44,
+    45
+  ],
+  "heldout_seeds": [
+    46,
+    47,
+    48,
+    49
+  ],
+  "episodes_per_seed": 100,
+  "variant_params": {
+    "grid_size": 8,
+    "max_steps": 15,
+    "trap_pos": [
+      4,
+      4
+    ],
+    "conflict_probability": 0.9,
+    "epsilon": 0.35,
+    "override_probability": 0.12,
+    "gate_distance_k": 3,
+    "retrieval_radius": 3,
+    "memory_retrieval_prob": 0.85,
+    "randomize_start_goal": true
+  },
+  "comparison_table": {
+    "no_memory": {
+      "train_h20": 0.6225,
+      "heldout_h20": 0.7175
+    },
+    "full_ahm": {
+      "train_h20": 0.0,
+      "heldout_h20": 0.0
+    },
+    "manual_k_sweep": {
+      "train_h20": 0.2775,
+      "heldout_h20": 0.7025,
+      "best_k": 12,
+      "k_sweep_results": {
+        "2": 0.0,
+        "3": 0.0,
+        "5": 0.005,
+        "8": 0.075,
+        "12": 0.2775
+      }
+    },
+    "deterministic_gate": {
+      "train_h20": 0.28,
+      "heldout_h20": 0.7175
+    },
+    "logistic_policy": {
+      "train_h20": 0.28,
+      "heldout_h20": 0.7175
+    },
+    "thresholded_linear_policy": {
+      "train_h20": 0.28,
+      "heldout_h20": 0.7175
+    },
+    "decision_tree_policy": {
+      "train_h20": 0.135,
+      "heldout_h20": 0.4525
+    },
+    "best_automatic_policy": {
+      "name": "logistic",
+      "heldout_h20": 0.7175
+    }
+  },
+  "elapsed_seconds": 6.1,
+  "seed_split_locked": true,
+  "heldout_evaluated_only_once": true,
+  "no_heldout_tuning": true
+}

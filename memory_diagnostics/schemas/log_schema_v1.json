@@ -1,0 +1,52 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "memory-diagnostics://log_schema_v1.json",
+  "title": "memory-diagnostics Episode/Event Log Schema v1",
+  "description": "Per-episode log entry for memory-control diagnostic suite. v1 covers GridWorld, MiniHack, T-Maze, MiniGrid, synthetic task families. Legacy summaries may lack episode-level fields; adapters mark such fields as null with schema_confidence='aggregate_only'.",
+  "type": "object",
+  "required": [
+    "run_id",
+    "task_family",
+    "task_id",
+    "variant_id",
+    "architecture_id",
+    "config_id",
+    "seed",
+    "episode_id",
+    "success",
+    "source_path"
+  ],
+  "properties": {
+    "run_id": {"type": "string", "description": "Globally unique run id (e.g. 'w2_scan_no_memory_corridor_r2_s42_e17')."},
+    "task_family": {"type": "string", "enum": ["navigation", "minihack", "tmaze", "minigrid", "synthetic", "other"]},
+    "task_id": {"type": "string", "description": "Task name (e.g. 'MiniHack-Corridor-R2-v0', 'tmaze_cl5', 'grid_g15')."},
+    "variant_id": {"type": ["string", "null"], "description": "Variant such as 'cl5', 'cl7', 'corridor_r2'. Null if not applicable."},
+    "architecture_id": {"type": "string", "enum": ["no_memory", "fixed_ahm", "flat_retrieval", "static_hierarchy", "dqn", "lstm", "gated", "other"]},
+    "config_id": {"type": "string", "description": "Experiment config (e.g. 'no_memory', 'full_ahm', 'no_override')."},
+    "seed": {"type": "integer", "minimum": 0, "description": "Pre-registered seed."},
+    "episode_id": {"type": "integer", "minimum": 0, "description": "Episode sequence index within run."},
+    "success": {"type": "boolean", "description": "Whether this episode succeeded."},
+    "horizon": {"type": ["integer", "null"], "description": "Which H5/H10/H20 marker this entry satisfies; null if not a marker-specific entry."},
+    "reward": {"type": ["number", "null"], "description": "Cumulative reward (may be null for legacy logs)."},
+    "max_steps": {"type": ["integer", "null"], "description": "Episode step cap."},
+    "controller_action": {"type": ["string", "integer", "null"], "description": "Controller raw action (e.g. 'north')."},
+    "retrieval_target": {"type": ["string", "integer", "null"], "description": "Suggested action from memory retrieval."},
+    "override_decision": {"type": ["string", "null"], "enum": ["allow", "ignore", "defer", "forced", "none", null], "description": "How controller resolved retrieval vs own policy."},
+    "final_action": {"type": ["string", "integer", "null"], "description": "Final action actually executed."},
+    "retrieval_count": {"type": ["integer", "null"], "description": "Number of memory reads in this episode."},
+    "write_count": {"type": ["integer", "null"], "description": "Number of memory writes in this episode."},
+    "failure_label": {"type": ["string", "null"], "enum": ["floor", "ceiling", "override_hurt", "override_help", "no_signal", "timeout", "env_leak", "other", null]},
+    "probe_status": {
+      "type": ["object", "null"],
+      "description": "Probe gates attached to this run.",
+      "properties": {
+        "goldilocks": {"type": ["boolean", "null"]},
+        "anti_delegation": {"type": ["boolean", "null"]},
+        "convergence": {"type": ["boolean", "null"]}
+      }
+    },
+    "source_path": {"type": "string", "description": "Path to raw log file (relative to repo root or absolute)."},
+    "git_commit": {"type": ["string", "null"], "description": "Git commit SHA when log was generated, if available."}
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Disentangling Coupling, Dosage, and Evaluation Artifacts in Hierarchical Associative Memory for Spatial Navigation",
+  "description": "<p>Auditable four-stage diagnostic suite for hierarchical associative memory in reinforcement-learning agents, disentangling retrieval-policy coupling, dosage-response repair, capacity dependence, and evaluation artifacts across GridWorld, MiniHack, T-Maze, and synthetic conflict benchmarks.</p>",
+  "upload_type": "software",
+  "publication_date": "2026-12-02",
+  "creators": [
+    {
+      "name": "Zuo, Dian-Dian",
+      "affiliation": "Faculty of Engineering, Shenzhen MSU-BIT University",
+      "orcid": "0009-0008-7240-5791"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "version": "1.0.0",
+  "keywords": [
+    "reinforcement learning",
+    "hierarchical associative memory",
+    "spatial navigation",
+    "diagnostic audit",
+    "reproducibility"
+  ],
+  "related_identifiers": [
+    {
+      "relation": "isDerivedFrom",
+      "identifier": "https://github.com/swiftiejerry/AHM-CCF-2026-public",
+      "resource_type": "software"
+    }
+  ],
+  "communities": [],
+  "language": "eng"
+}

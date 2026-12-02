@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "memory-diagnostics://claim_audit_schema_v1.json",
+  "title": "memory-diagnostics Claim Audit Schema v1",
+  "description": "Per-claim audit record produced by `memory-diagnostics audit`. PASS = claim has data link, scope, n. BLOCKING = missing source / stale path / unsupported. WARN = partial.",
+  "type": "object",
+  "required": ["claim_id", "claim", "data_link", "scope", "n", "status", "reviewer", "review_timestamp"],
+  "properties": {
+    "claim_id": {"type": "string", "description": "Unique id, e.g. 'W1.4.1.1' or 'sec4.1.row1'."},
+    "claim": {"type": "string", "description": "Verbatim claim text from claim_to_data.md or paper/v2."},
+    "metric": {"type": "string"},
+    "data_link": {"type": ["string", "null"], "description": "Path to source JSON. Null = unresolved."},
+    "scope": {"type": "string", "description": "(scope, n) tuple or just scope string."},
+    "n": {"type": ["integer", "null"]},
+    "status": {"type": "string", "enum": ["PASS", "BLOCKING", "WARN", "PENDING"]},
+    "reviewer": {"type": "string", "description": "Who/what produced this audit entry (e.g. 'memory-diagnostics.audit v1')."},
+    "review_timestamp": {"type": "string", "format": "date-time"},
+    "notes": {"type": "string"}
+  },
+  "additionalProperties": false
+}

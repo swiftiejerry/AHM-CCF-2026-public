@@ -1,0 +1,26 @@
+{
+  "summary_id": "fixture::summary_g15_legacy",
+  "task_family": "navigation",
+  "task_id": "shuffled_goal",
+  "variant_id": "g15",
+  "architecture_id": "fixed_ahm",
+  "config_id": "no_memory",
+  "seeds": [42, 43, 44, 45, 46, 47, 48, 49],
+  "num_runs": 32,
+  "metrics": {
+    "no_memory": {"h5": 0.0888, "h10": 0.2325, "h20": 0.7275, "mgar": 0.0, "n": 8, "num_episodes": 100},
+    "full_ahm": {"h5": 0.0525, "h10": 0.1250, "h20": 0.3713, "mgar": 0.4, "n": 8, "num_episodes": 100},
+    "flat_retrieval": {"h5": 0.07, "h10": 0.18, "h20": 0.2538, "mgar": 0.3, "n": 8, "num_episodes": 100},
+    "static_hierarchy": {"h5": 0.08, "h10": 0.19, "h20": 0.315, "mgar": 0.3, "n": 8, "num_episodes": 100}
+  },
+  "scope": "navigation/shuffled_goal, seeds 42-49, n=32",
+  "source_files": [],
+  "diagnosis_stage": "stage1_baseline",
+  "integrity": {
+    "seeds_complete": true,
+    "no_overwrite": true,
+    "source_exists": true,
+    "resumed": false,
+    "notes": "Fixture (synthetic, NOT from real run)."
+  }
+}

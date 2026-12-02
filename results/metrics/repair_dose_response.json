@@ -1,0 +1,44 @@
+{
+  "description": "Repair dose-response: override gate k-sweep on g15 shuffled_goal",
+  "task": "grid_g15_shuffled_goal",
+  "seeds": [42, 43, 44, 45, 46, 47, 48, 49],
+  "episodes_per_run": 100,
+  "dose_response": {
+    "off": {
+      "gate_k": null,
+      "mode": "off",
+      "source": "repair_g15_off",
+      "no_memory_avg_H20": 0.7275,
+      "full_ahm_avg_H20": 0.37125,
+      "full_ahm_avg_MGAR": 0.59994
+    },
+    "k2": {
+      "gate_k": 2,
+      "mode": "on",
+      "source": "repair_g15_on_k2",
+      "full_ahm_avg_H20": 0.41,
+      "full_ahm_avg_MGAR": 0.586177
+    },
+    "k3": {
+      "gate_k": 3,
+      "mode": "on",
+      "source": "repair_g15_on",
+      "full_ahm_avg_H20": 0.41375,
+      "full_ahm_avg_MGAR": 0.571078
+    },
+    "k5": {
+      "gate_k": 5,
+      "mode": "on",
+      "source": "repair_g15_on_k5",
+      "full_ahm_avg_H20": 0.55625,
+      "full_ahm_avg_MGAR": 0.507046
+    },
+    "k8": {
+      "gate_k": 8,
+      "mode": "on",
+      "source": "repair_g15_on_k8",
+      "full_ahm_avg_H20": 0.6275,
+      "full_ahm_avg_MGAR": 0.41821
+    }
+  }
+}

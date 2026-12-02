@@ -1,0 +1,62 @@
+# LaTeX 中间产物
+*.aux
+*.log
+*.out
+*.blg
+*.bbl
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# 备份与临时
+*.bak
+*.bak.*
+*_pdf_src.md
+build_log_*/
+tex2pdf.*/
+/tmp/
+
+# Python 缓存
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# 编辑器/系统
+.DS_Store
+*.swp
+.vscode/
+.idea/
+.cursor/
+
+# 密钥(防御性,任何 .env 与 key 文件)
+.env
+*.key
+*_secret*
+
+# === Local-only working files ===
+
+# Local archive and working notes
+archive/
+*_LOCK.md
+*_RULES*.md
+*_MANIFEST.md
+*_PLAN.md
+*_STATUS.md
+*_BOUNDARY.md
+HANDOFF*.md
+CLAUDE*.md
+AGENTS.md
+STRUCTURE.md
+
+# Local-only working directories
+prompts/
+reviews/
+plans/
+venues/
+application_materials/
+evidence_chain/
+
+# Large artifacts (>100MB)
+*.json.gz

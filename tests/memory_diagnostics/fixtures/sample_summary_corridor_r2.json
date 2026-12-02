@@ -1,0 +1,24 @@
+{
+  "summary_id": "fixture::summary_corridor_r2_legacy",
+  "task_family": "minihack",
+  "task_id": "MiniHack-Corridor-R2-v0",
+  "variant_id": "corridor_r2",
+  "architecture_id": "fixed_ahm",
+  "config_id": "no_memory",
+  "seeds": [42, 43, 44, 45, 46, 47, 48, 49],
+  "num_runs": 32,
+  "metrics": {
+    "no_memory": {"h5": 0.4688, "h10": 0.5150, "h20": 0.5213, "mgar": 0.0, "n": 8, "num_episodes": 100},
+    "full_ahm": {"h5": 0.2425, "h10": 0.3700, "h20": 0.4575, "mgar": 0.3, "n": 8, "num_episodes": 100}
+  },
+  "scope": "minihack/MiniHack-Corridor-R2-v0, seeds 42-49, n=32 (real MiniHack/NLE env)",
+  "source_files": [],
+  "diagnosis_stage": "stage1_baseline",
+  "integrity": {
+    "seeds_complete": true,
+    "no_overwrite": true,
+    "source_exists": true,
+    "resumed": false,
+    "notes": "Fixture (synthetic, mirrors real accepted summary shape)."
+  }
+}

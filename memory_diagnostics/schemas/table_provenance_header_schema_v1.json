@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "memory-diagnostics://table_provenance_header_schema_v1.json",
+  "title": "memory-diagnostics Auto-Generated Table Provenance Header v1",
+  "description": "Mandatory header lines for any auto-generated LaTeX or markdown table. Per provenance rule: no hand-written numbers; every digit must trace to source JSON.",
+  "type": "object",
+  "required": ["auto_generated", "source_path", "scope", "n", "regenerate_command"],
+  "properties": {
+    "auto_generated": {"type": "boolean", "const": true},
+    "source_path": {"type": "string", "description": "Path to the JSON feeding this table (relative to repo root or absolute)."},
+    "scope": {"type": "string"},
+    "n": {"type": "integer", "minimum": 0},
+    "regenerate_command": {"type": "string", "description": "Exact command that regenerates this table, e.g. 'python -m memory_diagnostics table --summaries <dir> --out <dir>'."},
+    "generated_at": {"type": "string", "format": "date-time"},
+    "schema_version": {"type": "string", "default": "v1"},
+    "do_not_edit_by_hand": {"type": "boolean", "const": true}
+  },
+  "additionalProperties": false
+}

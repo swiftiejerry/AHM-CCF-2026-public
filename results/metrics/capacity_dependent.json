@@ -1,0 +1,29 @@
+{
+  "description": "Neural agent (LSTM-DQN) capacity-dependent results on g15 shuffled_goal",
+  "task": "grid_g15_shuffled_goal",
+  "seeds": [42, 43, 44, 45, 46, 47, 48, 49],
+  "train_episodes": 1500,
+  "eval_episodes": 100,
+  "off": {
+    "mode": "off",
+    "use_memory": false,
+    "input_dim": 4,
+    "source": "neural_g15_off",
+    "avg_H20": 0.85375,
+    "per_seed_H20": {
+      "42": 0.89, "43": 0.86, "44": 0.88, "45": 0.86,
+      "46": 0.84, "47": 0.81, "48": 0.88, "49": 0.81
+    }
+  },
+  "on": {
+    "mode": "on",
+    "use_memory": true,
+    "input_dim": 9,
+    "source": "neural_g15_on",
+    "avg_H20": 0.855,
+    "per_seed_H20": {
+      "42": 0.89, "43": 0.86, "44": 0.88, "45": 0.86,
+      "46": 0.84, "47": 0.81, "48": 0.88, "49": 0.82
+    }
+  }
+}

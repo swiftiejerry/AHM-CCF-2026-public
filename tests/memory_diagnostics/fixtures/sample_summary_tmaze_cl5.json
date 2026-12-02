@@ -1,0 +1,24 @@
+{
+  "summary_id": "fixture::summary_tmaze_legacy",
+  "task_family": "tmaze",
+  "task_id": "tmaze_cl5",
+  "variant_id": "cl5",
+  "architecture_id": "fixed_ahm",
+  "config_id": "no_memory",
+  "seeds": [42, 43, 44, 45, 46, 47, 48, 49],
+  "num_runs": 32,
+  "metrics": {
+    "no_memory": {"h5": 0.0, "h10": 0.4712, "h20": 0.4725, "mgar": 0.0, "n": 8, "num_episodes": 100},
+    "full_ahm": {"h5": 0.0, "h10": 0.4587, "h20": 0.4700, "mgar": 0.2, "n": 8, "num_episodes": 100}
+  },
+  "scope": "tmaze/tmaze_cl5, seeds 42-49, n=32",
+  "source_files": [],
+  "diagnosis_stage": "stage1_baseline",
+  "integrity": {
+    "seeds_complete": true,
+    "no_overwrite": true,
+    "source_exists": true,
+    "resumed": false,
+    "notes": "Fixture (synthetic, anti-delegation evidence)."
+  }
+}

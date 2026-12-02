@@ -1,0 +1,23 @@
+{
+  "summary_id": "fixture::summary_baseline_A_legacy",
+  "task_family": "navigation",
+  "task_id": "shuffled_goal",
+  "variant_id": "g15",
+  "architecture_id": "fixed_ahm",
+  "config_id": "no_memory",
+  "seeds": [42, 43, 44, 45, 46, 47, 48, 49],
+  "num_runs": 8,
+  "metrics": {
+    "no_memory": {"h5": 0.1, "h10": 0.2, "h20": 0.3, "mgar": 0.0, "n": 8, "num_episodes": 100}
+  },
+  "scope": "navigation/shuffled_goal, seeds 42-49, n=8",
+  "source_files": [],
+  "diagnosis_stage": "stage1_baseline",
+  "integrity": {
+    "seeds_complete": true,
+    "no_overwrite": true,
+    "source_exists": true,
+    "resumed": false,
+    "notes": "Fixture (synthetic, used to test filename collision with summary_baseline_B_legacy)."
+  }
+}

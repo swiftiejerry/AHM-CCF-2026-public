@@ -1,0 +1,68 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "memory-diagnostics://diagnosis_schema_v1.json",
+  "title": "memory-diagnostics Stage Diagnosis Schema v1",
+  "description": "Three-stage diagnosis output. Stage 1 = baseline screen (Goldilocks, scope, n). Stage 2 = ablation/memory delta. Stage 3 = mechanism + repair recommendation.",
+  "type": "object",
+  "required": ["summary_id", "stage1", "stage2", "stage3", "integrity"],
+  "properties": {
+    "summary_id": {"type": "string"},
+    "stage1": {
+      "type": "object",
+      "required": ["task_family", "task_id", "variant_id", "h20", "n", "scope", "verdict"],
+      "properties": {
+        "task_family": {"type": "string"},
+        "task_id": {"type": "string"},
+        "variant_id": {"type": ["string", "null"]},
+        "h5": {"type": ["number", "null"]},
+        "h10": {"type": ["number", "null"]},
+        "h20": {"type": ["number", "null"]},
+        "n": {"type": "integer"},
+        "scope": {"type": "string"},
+        "goldilocks_lo": {"type": "number"},
+        "goldilocks_hi": {"type": "number"},
+        "verdict": {"type": "string", "enum": ["GOLDILOCKS", "FLOOR", "CEILING", "MISSING_DATA", "UNKNOWN"]},
+        "notes": {"type": "string"}
+      }
+    },
+    "stage2": {
+      "type": "object",
+      "description": "Memory delta vs no_memory baseline.",
+      "required": ["baseline_config", "candidate_config", "delta_h20", "n_pair", "scope", "verdict"],
+      "properties": {
+        "baseline_config": {"type": "string"},
+        "candidate_config": {"type": "string"},
+        "delta_h20": {"type": ["number", "null"]},
+        "delta_h10": {"type": ["number", "null"]},
+        "delta_h5": {"type": ["number", "null"]},
+        "n_pair": {"type": "integer"},
+        "scope": {"type": "string"},
+        "verdict": {"type": "string", "enum": ["MEMORY_HURTS", "MEMORY_HELPS", "NO_SIGNAL", "UNKNOWN"]},
+        "notes": {"type": "string"}
+      }
+    },
+    "stage3": {
+      "type": "object",
+      "description": "Mechanism + repair recommendation.",
+      "required": ["label", "evidence_links", "repair_recommendation"],
+      "properties": {
+        "label": {"type": "string", "enum": ["OVERRIDE_HURT", "RETRIEVAL_IGNORED", "NO_FETCH", "TASK_TRIVIAL", "TASK_HARD", "UNKNOWN"]},
+        "evidence_links": {"type": "array", "items": {"type": "string"}, "description": "Paths to supporting JSONs."},
+        "override_harm_score": {"type": ["number", "null"], "description": "If computable, e.g. 1 - (full_ahm / no_memory) at H20."},
+        "repair_recommendation": {"type": "string", "enum": ["REPAIR_GATE", "REDUCE_OVERRIDE", "TASK_REDESIGN", "NO_REPAIR_NEEDED", "INSUFFICIENT_DATA"]},
+        "notes": {"type": "string"}
+      }
+    },
+    "integrity": {
+      "type": "object",
+      "required": ["seeds_complete", "no_overwrite", "source_exists"],
+      "properties": {
+        "seeds_complete": {"type": "boolean"},
+        "no_overwrite": {"type": "boolean"},
+        "source_exists": {"type": "boolean"},
+        "notes": {"type": "string"}
+      }
+    }
+  },
+  "additionalProperties": false
+}

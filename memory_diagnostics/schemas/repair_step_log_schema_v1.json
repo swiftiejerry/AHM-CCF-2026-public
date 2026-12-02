@@ -1,0 +1,84 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "memory-diagnostics://repair_step_log_schema_v1.json",
+  "title": "memory-diagnostics Repair Step Log Schema v1",
+  "description": "Per-step record emitted by the OverrideGate. v1 freezes the 6 required fields (dist_to_goal, retrieval_target, controller_action, final_action, override_decision, retrieval_age) and a set of optional fields. This schema is intentionally INDEPENDENT of the legacy EpisodeLog schema.",
+  "type": "object",
+  "required": [
+    "step_index",
+    "dist_to_goal",
+    "retrieval_target",
+    "controller_action",
+    "final_action",
+    "override_decision",
+    "retrieval_age"
+  ],
+  "properties": {
+    "step_index": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Step sequence index within the episode. 0-indexed."
+    },
+    "dist_to_goal": {
+      "type": ["integer", "null"],
+      "description": "Manhattan distance from current position to goal. Required by OverrideGate; null indicates the field is missing (gate will return 'ignore')."
+    },
+    "retrieval_target": {
+      "type": ["string", "integer", "null"],
+      "description": "Action suggested by memory retrieval. Null when retrieval was not called this step."
+    },
+    "controller_action": {
+      "type": ["string", "integer", "null"],
+      "description": "Controller raw action (would-be action if retrieval is ignored). Null when the controller branch was not consulted."
+    },
+    "final_action": {
+      "type": ["string", "integer", "null"],
+      "description": "Action actually executed after OverrideGate resolution. The agent integrates OverrideGate output and writes this."
+    },
+    "override_decision": {
+      "type": ["string", "null"],
+      "enum": ["allow", "ignore", "defer", null],
+      "description": "OverrideGate decision. One of {allow, ignore, defer}. Null indicates the gate was not called (e.g. retrieval was not requested)."
+    },
+    "retrieval_age": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "Number of steps since the retrieved memory entry was written. Null when retrieval was not called this step."
+    },
+    "steps_remaining": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "Optional. max_steps - steps_taken at the time of this decision."
+    },
+    "tier_selected": {
+      "type": ["string", "null"],
+      "enum": ["semantic", "episodic", "procedural", "flat", null],
+      "description": "Optional. Which memory tier was selected for retrieval this step."
+    },
+    "recent_override_hurt_count": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "Optional. Rolling-window count of steps where 'allow' was later shown to hurt (lagged 1 step)."
+    },
+    "recent_allow_count": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "Optional. Rolling-window count of 'allow' decisions in the last K steps (K=10 by default)."
+    },
+    "memory_reads_so_far": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "Optional. Episode-aggregate memory reads at the time of this decision."
+    },
+    "memory_writes_so_far": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "Optional. Episode-aggregate memory writes at the time of this decision."
+    },
+    "extra": {
+      "type": ["object", "null"],
+      "description": "Optional passthrough dict for downstream consumers (e.g. controller_q_proxy). Keys are not schema-validated."
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,55 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "memory-diagnostics://summary_schema_v1.json",
+  "title": "memory-diagnostics Aggregate Summary Schema v1",
+  "description": "Per-(task x architecture x seed-set) summary. v1 covers all accepted baselines plus the new W2 candidates.",
+  "type": "object",
+  "required": [
+    "summary_id",
+    "task_family",
+    "task_id",
+    "variant_id",
+    "architecture_id",
+    "config_id",
+    "seeds",
+    "num_runs",
+    "metrics",
+    "scope",
+    "source_files",
+    "diagnosis_stage",
+    "integrity"
+  ],
+  "properties": {
+    "summary_id": {"type": "string", "description": "Unique id (e.g. 'g15_no_memory_recovery_stage1')."},
+    "task_family": {"type": "string", "enum": ["navigation", "minihack", "tmaze", "minigrid", "synthetic", "other"]},
+    "task_id": {"type": "string"},
+    "variant_id": {"type": ["string", "null"]},
+    "architecture_id": {"type": "string"},
+    "config_id": {"type": "string"},
+    "seeds": {"type": "array", "items": {"type": "integer"}},
+    "num_runs": {"type": "integer", "minimum": 0},
+    "metrics": {
+      "type": "object",
+      "description": "Per-config aggregates. Keys are config_id; values are {h5, h10, h20, mgar, n, num_episodes}.",
+      "additionalProperties": true
+    },
+    "scope": {"type": "string", "description": "Aggregation scope, e.g. 'g15 shuffled-goal, seeds 42-49, 100 eps/run'."},
+    "source_files": {"type": "array", "items": {"type": "string"}, "description": "Per-run JSON paths that fed this summary."},
+    "diagnosis_stage": {"type": "string", "enum": ["stage1_baseline", "stage2_ablation", "stage3_mechanism", "none"]},
+    "integrity": {
+      "type": "object",
+      "required": ["seeds_complete", "no_overwrite", "source_exists"],
+      "properties": {
+        "seeds_complete": {"type": "boolean"},
+        "no_overwrite": {"type": "boolean"},
+        "source_exists": {"type": "boolean"},
+        "resumed": {"type": ["boolean", "null"]},
+        "notes": {"type": "string"}
+      }
+    },
+    "legacy_source": {"type": "boolean", "description": "True if this summary was produced by legacy tooling; fields may be partial."},
+    "missing_fields": {"type": "array", "items": {"type": "string"}, "description": "Fields absent in legacy source; filled with null or not_available_legacy."},
+    "schema_confidence": {"type": "string", "enum": ["full", "aggregate_only", "partial"]}
+  },
+  "additionalProperties": false
+}

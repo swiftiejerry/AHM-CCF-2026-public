@@ -1,0 +1,82 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "memory-diagnostics://lstm_dqn_log_schema_v1.json",
+  "title": "memory-diagnostics LSTM/GRU-DQN Episode Log Schema v1 (TEMPORARY)",
+  "description": "Per-episode log entry for the recurrent-controller (LSTM/GRU-DQN) tier of the agent spectrum. This is a TEMPORARY scaffold schema. If a superseding schema subsumes these fields, this file MUST be deleted and consumers should switch to the shared schema. Standard fields are unchanged from log_schema_v1.json; the architecture_id enum is restricted to {'lstm'} per architecture registry (lstm_dqn, gru_dqn, and drqn all coalesce to 'lstm'); a small set of recurrent-specific fields is appended (cell_type, lstm_dim, num_layers, hidden_reset_at_episode_boundary).",
+  "type": "object",
+  "required": [
+    "run_id",
+    "task_family",
+    "task_id",
+    "variant_id",
+    "architecture_id",
+    "config_id",
+    "seed",
+    "episode_id",
+    "success",
+    "source_path",
+    "cell_type",
+    "lstm_dim",
+    "num_layers",
+    "hidden_reset_at_episode_boundary"
+  ],
+  "properties": {
+    "run_id": {"type": "string"},
+    "task_family": {
+      "type": "string",
+      "enum": ["navigation", "minihack", "tmaze", "minigrid", "synthetic", "other"]
+    },
+    "task_id": {"type": "string"},
+    "variant_id": {"type": ["string", "null"]},
+    "architecture_id": {
+      "type": "string",
+      "enum": ["lstm"],
+      "description": "Coalesced enum value per architecture registry. lstm_dqn, gru_dqn, and drqn all map to 'lstm'."
+    },
+    "config_id": {
+      "type": "string",
+      "description": "Experiment config (e.g. 'lstm_dqn_off', 'lstm_dqn_on', 'gru_dqn_off')."
+    },
+    "seed": {"type": "integer", "minimum": 0},
+    "episode_id": {"type": "integer", "minimum": 0},
+    "success": {"type": "boolean"},
+    "horizon": {"type": ["integer", "null"]},
+    "reward": {"type": ["number", "null"]},
+    "max_steps": {"type": ["integer", "null"]},
+    "controller_action": {"type": ["string", "integer", "null"]},
+    "retrieval_target": {"type": ["string", "integer", "null"]},
+    "override_decision": {
+      "type": ["string", "null"],
+      "enum": ["allow", "ignore", "defer", "forced", "none", null]
+    },
+    "final_action": {"type": ["string", "integer", "null"]},
+    "retrieval_count": {"type": ["integer", "null"]},
+    "write_count": {"type": ["integer", "null"]},
+    "failure_label": {
+      "type": ["string", "null"],
+      "enum": ["floor", "ceiling", "override_hurt", "override_help", "no_signal", "timeout", "env_leak", "other", null]
+    },
+    "source_path": {"type": "string"},
+    "git_commit": {"type": ["string", "null"]},
+    "cell_type": {
+      "type": "string",
+      "enum": ["lstm", "gru"],
+      "description": "Recurrent cell type (recurrent-specific field). Full architecture_id is recoverable via architecture_id='lstm' + cell_type."
+    },
+    "lstm_dim": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Recurrent hidden state dim (recurrent-specific field)."
+    },
+    "num_layers": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Number of stacked recurrent layers (recurrent-specific field)."
+    },
+    "hidden_reset_at_episode_boundary": {
+      "type": "boolean",
+      "description": "Whether the hidden state was zeroed at the episode boundary. MUST be true; this is the kickoff §3 contract."
+    }
+  },
+  "additionalProperties": false
+}

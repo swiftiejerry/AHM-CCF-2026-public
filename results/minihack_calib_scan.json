@@ -1,0 +1,127 @@
+{
+  "timestamp": "2026-05-30T04:42:47.881501+00:00",
+  "scan_type": "stage_a_cheap_scan",
+  "config": "no_memory",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "episodes_per_seed": 50,
+  "goldilocks_range": [
+    0.3,
+    0.9
+  ],
+  "total_candidates": 6,
+  "floor_count": 1,
+  "ceiling_count": 4,
+  "goldilocks_count": 1,
+  "scan_decision": "PROCEED_TO_STAGE_B",
+  "best_goldilocks_task": "MiniHack-Corridor-R2-v0",
+  "best_goldilocks_h20": 0.48,
+  "elapsed_seconds": 8.1,
+  "results": [
+    {
+      "task_id": "MiniHack-Room-5x5-v0",
+      "priority": "P0",
+      "status": "SCANNED",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "episodes_per_seed": 50,
+      "total_episodes": 150,
+      "no_memory_h5": 1.0,
+      "no_memory_h10": 1.0,
+      "no_memory_h20": 1.0,
+      "verdict": "REJECT_CEILING",
+      "error": null
+    },
+    {
+      "task_id": "MiniHack-Room-15x15-v0",
+      "priority": "P0",
+      "status": "SCANNED",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "episodes_per_seed": 50,
+      "total_episodes": 150,
+      "no_memory_h5": 0.0,
+      "no_memory_h10": 0.0,
+      "no_memory_h20": 1.0,
+      "verdict": "REJECT_CEILING",
+      "error": null
+    },
+    {
+      "task_id": "MiniHack-Corridor-R2-v0",
+      "priority": "P1",
+      "status": "SCANNED",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "episodes_per_seed": 50,
+      "total_episodes": 150,
+      "no_memory_h5": 0.42,
+      "no_memory_h10": 0.48,
+      "no_memory_h20": 0.48,
+      "verdict": "GOLDILOCKS_CANDIDATE",
+      "error": null
+    },
+    {
+      "task_id": "MiniHack-Room-Random-15x15-v0",
+      "priority": "P1",
+      "status": "SCANNED",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "episodes_per_seed": 50,
+      "total_episodes": 150,
+      "no_memory_h5": 0.353333,
+      "no_memory_h10": 0.82,
+      "no_memory_h20": 1.0,
+      "verdict": "REJECT_CEILING",
+      "error": null
+    },
+    {
+      "task_id": "MiniHack-MazeWalk-9x9-v0",
+      "priority": "P2",
+      "status": "SCANNED",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "episodes_per_seed": 50,
+      "total_episodes": 150,
+      "no_memory_h5": 0.24,
+      "no_memory_h10": 0.24,
+      "no_memory_h20": 0.24,
+      "verdict": "REJECT_FLOOR",
+      "error": null
+    },
+    {
+      "task_id": "MiniHack-Room-Monster-15x15-v0",
+      "priority": "P2",
+      "status": "SCANNED",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "episodes_per_seed": 50,
+      "total_episodes": 150,
+      "no_memory_h5": 0.373333,
+      "no_memory_h10": 0.78,
+      "no_memory_h20": 0.98,
+      "verdict": "REJECT_CEILING",
+      "error": null
+    }
+  ]
+}
